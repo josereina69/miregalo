@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>¡Feliz Cumpleaños, Mi Niña! · Regalo Sorpresa</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Canvas Confetti para el efecto festivo al abrir -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <!-- Librería ligera QRCode.js para mostrar el QR de la propia web si se desea -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <style>
+    :root {
+      --night-deep: #0b132b;
+      --night-mid: #1c2541;
+      --gold-warm: #e0a96d;
+      --gold-bright: #f4d35e;
+      --terracotta: #c8553d;
+      --cream: #fdf8f0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--night-deep);
+      color: var(--cream);
+      overflow-x: hidden;
+    }
+
+    .font-serif-display {
+      font-family: 'Playfair Display', serif;
+    }
+
+    /* Fondo nocturno con degradado inspirado en la Plaza de España al anochecer */
+    .seville-night-bg {
+      background:
+        radial-gradient(circle at 15% 15%, rgba(244, 211, 94, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 85% 25%, rgba(200, 85, 61, 0.16) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(224, 169, 109, 0.12) 0%, transparent 55%),
+        linear-gradient(165deg, #090e21 0%, #131d3b 52%, #1b172c 100%);
+    }
+
+    /* Patrón sutil de azulejo sevillano geométrico */
+    .azulejo-border {
+      background-image:
+        radial-gradient(circle at 10px 10px, rgba(244, 211, 94, 0.25) 2px, transparent 2.5px),
+        radial-gradient(circle at 30px 30px, rgba(224, 169, 109, 0.2) 2px, transparent 2.5px);
+      background-size: 40px 40px;
+    }
+
+    /* Efecto de brillo dorado animado en el botón principal */
+    @keyframes pulseGlow {
+      0%, 100% {
+        box-shadow: 0 0 20px rgba(244, 211, 94, 0.35), 0 8px 25px rgba(0, 0, 0, 0.4);
+        transform: scale(1);
+      }
+      50% {
+        box-shadow: 0 0 32px rgba(244, 211, 94, 0.6), 0 12px 30px rgba(0, 0, 0, 0.5);
+        transform: scale(1.02);
+      }
+    }
+
+    .btn-reveal-glow {
+      animation: pulseGlow 2.8s infinite ease-in-out;
+    }
+
+    /* Luces de verbena suaves arriba */
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.45; transform: scale(0.95); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    .bulb {
+      animation: twinkle 3s infinite ease-in-out;
+    }
+    .bulb:nth-child(2n) { animation-delay: 0.8s; }
+    .bulb:nth-child(3n) { animation-delay: 1.6s; }
+
+    /* Transiciones de entrada de la tarjeta revelada */
+    .reveal-enter {
+      opacity: 0;
+      transform: translateY(24px) scale(0.97);
+      transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    .reveal-enter.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Muescas de ticket en los laterales */
+    .ticket-card {
+      position: relative;
+      background: linear-gradient(145deg, rgba(28, 37, 65, 0.94) 0%, rgba(16, 23, 44, 0.98) 100%);
+      border: 1px solid rgba(244, 211, 94, 0.35);
+    }
+
+    .ticket-divider {
+      position: relative;
+      border-top: 2px dashed rgba(244, 211, 94, 0.35);
+    }
+
+    .ticket-divider::before,
+    .ticket-divider::after {
+      content: '';
+      position: absolute;
+      top: -13px;
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background-color: #0e1630;
+      border: 1px solid rgba(244, 211, 94, 0.35);
+    }
+
+    .ticket-divider::before {
+      left: -29px;
+    }
+
+    .ticket-divider::after {
+      right: -29px;
+    }
+
+    /* Animación ecualizador musical */
+    @keyframes eqBounce {
+      0%, 100% { transform: scaleY(0.35); }
+      50% { transform: scaleY(1); }
+    }
+
+    .eq-bar {
+      transform-origin: bottom;
+      animation: eqBounce 0.9s infinite ease-in-out;
+    }
+    .eq-bar:nth-child(2) { animation-delay: 0.2s; }
+    .eq-bar:nth-child(3) { animation-delay: 0.45s; }
+    .eq-bar:nth-child(4) { animation-delay: 0.15s; }
+    .eq-paused .eq-bar {
+      animation-play-state: paused;
+      transform: scaleY(0.35);
+    }
+  </style>
+</head>
+<body class="seville-night-bg min-h-screen flex flex-col justify-between selection:bg-amber-400 selection:text-slate-950">
+
+  <!-- Guirnalda de luces cálidas superior -->
+  <header class="w-full pt-3 pb-1 px-4 overflow-hidden relative">
+    <div class="max-w-lg mx-auto flex items-center justify-between opacity-90 pointer-events-none select-none" aria-hidden="true">
+      <span class="bulb w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_10px_#fcd34d]"></span>
+      <span class="h-px flex-1 bg-amber-200/20"></span>
+      <span class="bulb w-3 h-3 rounded-full bg-orange-300 shadow-[0_0_12px_#fdba74]"></span>
+      <span class="h-px flex-1 bg-amber-200/20"></span>
+      <span class="bulb w-2.5 h-2.5 rounded-full bg-yellow-200 shadow-[0_0_10px_#fef08a]"></span>
+      <span class="h-px flex-1 bg-amber-200/20"></span>
+      <span class="bulb w-3 h-3 rounded-full bg-amber-400 shadow-[0_0_12px_#fbbf24]"></span>
+      <span class="h-px flex-1 bg-amber-200/20"></span>
+      <span class="bulb w-2.5 h-2.5 rounded-full bg-orange-300 shadow-[0_0_10px_#fdba74]"></span>
+      <span class="h-px flex-1 bg-amber-200/20"></span>
+      <span class="bulb w-3 h-3 rounded-full bg-amber-300 shadow-[0_0_12px_#fcd34d]"></span>
+      <span class="h-px flex-1 bg-amber-200/20"></span>
+      <span class="bulb w-2.5 h-2.5 rounded-full bg-yellow-200 shadow-[0_0_10px_#fef08a]"></span>
+    </div>
+
+    <!-- Botón discreto de configuración de audio/enlace antes de entregar -->
+    <button
+      id="openSetupBtn"
+      type="button"
+      title="Configurar audio de Mi Primavera antes de entregar"
+      aria-label="Configurar música"
+      class="absolute top-3 right-3 p-2 rounded-full bg-slate-900/65 hover:bg-slate-800/90 border border-amber-300/20 text-amber-200/70 hover:text-amber-200 transition-colors cursor-pointer"
+    >
+      <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M9 18V5l12-2v13"></path>
+        <circle cx="6" cy="18" r="3"></circle>
+        <circle cx="18" cy="16" r="3"></circle>
+      </svg>
+    </button>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center px-4 py-6">
+    <div class="w-full max-w-md mx-auto">
+
+      <!-- ========================================================= -->
+      <!-- PANTALLA 1: SOBRE / TARJETA CERRADA DE BIENVENIDA         -->
+      <!-- ========================================================= -->
+      <section id="envelopeScreen" class="text-center transition-all duration-500">
+        <div class="azulejo-border rounded-3xl p-1 bg-gradient-to-b from-amber-300/30 via-amber-500/15 to-transparent shadow-2xl">
+          <div class="bg-[#111a36]/95 backdrop-blur-md rounded-[22px] px-6 py-10 sm:px-8 sm:py-12 border border-amber-300/25">
+
+            <!-- Icono decorativo sobre / guitarra -->
+            <div class="mx-auto mb-6 w-20 h-20 rounded-full bg-gradient-to-tr from-amber-500/20 to-amber-200/10 border border-amber-300/40 flex items-center justify-center shadow-inner">
+              <svg class="w-10 h-10 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="4" width="20" height="16" rx="3"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+            </div>
+
+            <h1 class="font-serif-display text-3xl sm:text-4xl font-bold text-amber-50 leading-tight mb-4">
+              ¡Feliz Cumpleaños, <span class="text-amber-300 italic">Mi Niña</span>!
+            </h1>
+
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed mb-8 max-w-xs mx-auto">
+              Tienes una sorpresa guardada bajo llave esperando a que la descubras...
+            </p>
+
+            <div class="mb-4">
+              <input
+                id="giftCodeInput"
+                type="password"
+                inputmode="numeric"
+                autocomplete="off"
+                maxlength="8"
+                placeholder="Introduce el código"
+                aria-label="Código para abrir el regalo"
+                class="w-full text-center tracking-[0.35em] text-lg py-3 rounded-2xl bg-slate-950/60 border border-amber-300/40 text-amber-100 placeholder:tracking-normal placeholder:text-sm placeholder:text-slate-500 focus:outline-none focus:border-amber-300"
+              />
+              <p id="giftCodeError" class="hidden mt-2 text-xs text-rose-300">Piensa un poco y acertarás 😉</p>
+            </div>
+
+            <button
+              id="openGiftBtn"
+              type="button"
+              class="btn-reveal-glow w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-400 text-slate-950 font-bold text-base sm:text-lg tracking-wide flex items-center justify-center gap-2.5 cursor-pointer active:scale-95 transition-transform"
+            >
+              <span>Abrir mi regalo</span>
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 12 20 22 4 22 4 12"></polyline>
+                <rect x="2" y="7" width="20" height="5"></rect>
+                <line x1="12" y1="22" x2="12" y2="7"></line>
+                <path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path>
+                <path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path>
+              </svg>
+            </button>
+
+            <p class="mt-5 text-[11px] text-slate-400">
+              Sube el volumen y toca el botón para revelar la sorpresa
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========================================================= -->
+      <!-- PANTALLA 2: ENTRADA CONMEMORATIVA Y CUENTA ATRÁS          -->
+      <!-- ========================================================= -->
+      <section id="giftContent" class="hidden reveal-enter space-y-5 pb-16">
+
+        <!-- Cabecera festiva -->
+        <div class="text-center space-y-1">
+          <span class="inline-block px-3.5 py-1 rounded-full bg-amber-400/15 border border-amber-300/30 text-amber-300 text-xs font-semibold tracking-wider uppercase">
+            ¡Nos vamos de concierto!
+          </span>
+          <h2 class="font-serif-display text-2xl sm:text-3xl font-bold text-white pt-1">
+            ¡Felicidades, Mi Niña!
+          </h2>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- BLOQUE PROTAGONISTA: BANDA SONORA "MI PRIMAVERA"          -->
+        <!-- ========================================================= -->
+        <section class="fixed bottom-2 inset-x-3 sm:inset-x-auto sm:left-1/2 sm:-translate-x-1/2 sm:w-full sm:max-w-md z-40 rounded-2xl bg-[#131c38]/95 backdrop-blur border border-amber-300/35 px-3 py-1.5 shadow-2xl">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+              <!-- Carátula ilustrada guitarra española / primavera -->
+              <div class="hidden w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500/30 to-rose-500/25 border border-amber-300/40 flex items-center justify-center shrink-0 shadow-md">
+                <svg class="w-6 h-6 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18V5l12-2v13"></path>
+                  <circle cx="6" cy="18" r="3"></circle>
+                  <circle cx="18" cy="16" r="3"></circle>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <div class="flex items-center gap-2">
+                  <span class="text-[9px] font-bold uppercase tracking-[0.18em] text-amber-300">
+                    Banda sonora
+                  </span>
+                  <!-- Indicador ecualizador -->
+                  <div id="eqVisualizer" class="eq-paused flex items-end gap-0.5 h-3" aria-hidden="true">
+                    <span class="eq-bar w-0.5 h-3 bg-amber-300 rounded-full"></span>
+                    <span class="eq-bar w-0.5 h-3 bg-amber-300 rounded-full"></span>
+                    <span class="eq-bar w-0.5 h-3 bg-amber-300 rounded-full"></span>
+                    <span class="eq-bar w-0.5 h-3 bg-amber-300 rounded-full"></span>
+                  </div>
+                </div>
+                <h3 class="font-serif-display text-sm font-bold text-white truncate leading-tight">
+                  Llegaste tú
+                </h3>
+                <p class="hidden text-[11px] text-slate-300 truncate">
+                  Alejandro Astola · Icónica Occident Sevilla Fest
+                </p>
+              </div>
+            </div>
+
+            <!-- Botón Play/Pausa audio integrado -->
+            <button
+              id="toggleAudioBtn"
+              type="button"
+              aria-label="Reproducir o pausar música"
+              class="w-8 h-8 rounded-full bg-amber-400 hover:bg-amber-300 text-slate-950 flex items-center justify-center shrink-0 shadow-lg cursor-pointer transition-transform active:scale-95"
+            >
+              <svg id="iconPlay" class="w-5 h-5 ml-0.5" viewBox="0 0 24 24" fill="currentColor">
+                <polygon points="5 3 19 12 5 21 5 3"></polygon>
+              </svg>
+              <svg id="iconPause" class="hidden w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Barra de estado y control de volumen discreto -->
+          <div class="hidden items-center justify-between gap-3 bg-slate-950/50 rounded-xl px-3 py-1 border border-amber-200/10">
+            <span id="audioModeLabel" class="text-[11px] text-amber-200/85 truncate">
+              Acompañamiento instrumental suave listo
+            </span>
+            <div class="flex items-center gap-2 shrink-0">
+              <svg class="w-3.5 h-3.5 text-amber-300/80" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              </svg>
+              <input
+                id="volumeSlider"
+                type="range"
+                min="0"
+                max="1"
+                step="0.05"
+                value="0.75"
+                aria-label="Volumen de la música"
+                class="w-16 sm:w-20 accent-amber-400 cursor-pointer h-1.5 bg-slate-700 rounded-lg"
+              />
+            </div>
+          </div>
+
+          <!-- Reproductor visual integrado estilo Spotify + Botón directo a "Mi Primavera" -->
+          <div class="hidden rounded-2xl bg-[#121212] border border-white/10 p-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <div class="w-9 h-9 rounded-xl bg-[#1DB954]/20 border border-[#1DB954]/40 flex items-center justify-center shrink-0">
+                <svg class="w-5 h-5 text-[#1DB954]" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+                </svg>
+              </div>
+              <div class="min-w-0">
+                <p class="text-xs font-bold text-white truncate">Mi Primavera — Alejandro Astola</p>
+                <p class="text-[11px] text-neutral-400 truncate">Escúchala completa en Spotify</p>
+              </div>
+            </div>
+            <a
+              id="spotifyDirectBtn"
+              href="https://open.spotify.com/search/Mi%20Primavera%20Alejandro%20Astola"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-2 rounded-xl bg-[#1DB954] hover:bg-[#1ed760] text-slate-950 font-bold text-xs shrink-0 shadow transition-transform active:scale-95"
+            >
+              Abrir Spotify
+            </a>
+          </div>
+        </section>
+
+        <!-- Tarjeta Ticket Conmemorativa -->
+        <article class="ticket-card rounded-3xl p-5 sm:p-6 shadow-2xl overflow-hidden">
+          <!-- Franja superior decorativa tipo azulejo -->
+          <div class="flex items-center justify-between border-b border-amber-300/20 pb-3.5 mb-4">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+              <span class="text-[11px] font-bold uppercase tracking-[0.18em] text-amber-300">
+                Icónica Occident Sevilla Fest
+              </span>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-full bg-amber-300/15 text-amber-200 text-xs font-semibold">
+              2 Entradas
+            </span>
+          </div>
+
+          <!-- Artista y gira -->
+          <div class="text-center my-4">
+            <p class="text-xs uppercase tracking-[0.22em] text-amber-200/80 mb-1">
+              En Concierto
+            </p>
+            <h3 class="font-serif-display text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-yellow-300 to-amber-400 tracking-tight">
+              ALEJANDRO ASTOLA
+            </h3>
+            <p class="text-sm text-slate-300 mt-1.5 font-medium">
+              Plaza de España · Sevilla
+            </p>
+          </div>
+
+          <!-- Detalles de fecha, hora y zona -->
+          <div class="grid grid-cols-2 gap-3 bg-slate-950/45 rounded-2xl p-3.5 border border-amber-200/10 text-left my-4">
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-slate-400">Fecha</p>
+              <p class="text-sm font-semibold text-amber-100 mt-0.5">Viernes, 25 Jun 2027</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-slate-400">Horario</p>
+              <p class="text-sm font-semibold text-amber-100 mt-0.5">Puertas 20:00h · 22:30h</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-slate-400">Localidad</p>
+              <p class="text-sm font-semibold text-amber-100 mt-0.5">2 Entradas · Pista General</p>
+            </div>
+            <div>
+              <p class="text-[10px] uppercase tracking-wider text-slate-400">Recinto</p>
+              <p class="text-sm font-semibold text-amber-100 mt-0.5">Plaza de España</p>
+            </div>
+          </div>
+
+          <!-- Separador troquelado de entrada -->
+          <div class="ticket-divider my-5"></div>
+
+          <!-- Aviso de entradas digitales en camino -->
+          <div class="text-center space-y-2 pt-1">
+            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-amber-400/10 border border-amber-300/25 text-amber-200 text-xs font-medium">
+              <svg class="w-4 h-4 text-amber-300 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M2 9a3 3 0 0 1 0 6v2a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-2a3 3 0 0 1 0-6V7a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2Z"/>
+                <path d="M13 5v2"/><path d="M13 17v2"/><path d="M13 11v2"/>
+              </svg>
+              <span>Entradas oficiales digitales en camino</span>
+            </div>
+            <p class="text-[11px] text-slate-400">
+              Vale conmemorativo de cumpleaños · ¡Prepárate para cantar a pleno pulmón!
+            </p>
+          </div>
+        </article>
+
+        <!-- Cuenta atrás en tiempo real -->
+        <div class="rounded-3xl bg-[#111a36]/85 backdrop-blur-md border border-amber-300/20 p-4 sm:p-5 text-center shadow-xl">
+          <p class="text-xs uppercase tracking-[0.18em] text-amber-300/90 font-semibold mb-3">
+            Cuenta atrás para la magia en Sevilla
+          </p>
+          <div class="grid grid-cols-4 gap-2 sm:gap-3" id="countdownGrid">
+            <div class="rounded-2xl bg-slate-950/60 border border-amber-200/15 py-2.5 px-1">
+              <span id="cd-days" class="block text-xl sm:text-2xl font-bold text-amber-300 tabular-nums">000</span>
+              <span class="text-[10px] uppercase tracking-wider text-slate-400">Días</span>
+            </div>
+            <div class="rounded-2xl bg-slate-950/60 border border-amber-200/15 py-2.5 px-1">
+              <span id="cd-hours" class="block text-xl sm:text-2xl font-bold text-amber-300 tabular-nums">00</span>
+              <span class="text-[10px] uppercase tracking-wider text-slate-400">Horas</span>
+            </div>
+            <div class="rounded-2xl bg-slate-950/60 border border-amber-200/15 py-2.5 px-1">
+              <span id="cd-minutes" class="block text-xl sm:text-2xl font-bold text-amber-300 tabular-nums">00</span>
+              <span class="text-[10px] uppercase tracking-wider text-slate-400">Min</span>
+            </div>
+            <div class="rounded-2xl bg-slate-950/60 border border-amber-200/15 py-2.5 px-1">
+              <span id="cd-seconds" class="block text-xl sm:text-2xl font-bold text-amber-300 tabular-nums">00</span>
+              <span class="text-[10px] uppercase tracking-wider text-slate-400">Seg</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Dedicatoria personal (editable con un toque por si quieres cambiar algo) -->
+        <div class="rounded-3xl bg-gradient-to-br from-amber-500/10 to-rose-500/5 border border-amber-300/20 p-5 relative">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold uppercase tracking-wider text-amber-300">
+              Para ti, Mi Niña
+            </span>
+            <button
+              id="editNoteBtn"
+              type="button"
+              class="text-[11px] text-amber-200/75 hover:text-amber-200 underline underline-offset-2 cursor-pointer px-2 py-1 rounded-lg"
+              title="Personalizar dedicatoria"
+            >
+              Editar nota
+            </button>
+          </div>
+          <p id="dedicationText" class="text-sm text-amber-50/95 leading-relaxed italic">
+            "Porque los mejores regalos no se envuelven en papel, sino que se viven, se cantan y se recuerdan siempre. ¡Feliz cumpleaños, Mi Niña! Nos vamos a disfrutar de Alejandro Astola bajo las estrellas de la Plaza de España. Te quiero ❤️"
+          </p>
+          <textarea
+            id="dedicationInput"
+            rows="3"
+            class="hidden w-full mt-2 rounded-xl bg-slate-950/80 border border-amber-300/40 p-3 text-sm text-amber-50 focus:outline-none focus:border-amber-300"
+          ></textarea>
+        </div>
+        <!-- Botones de acción: Spotify Mi Primavera + Ver/Descargar QR -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <a
+            id="spotifyBottomBtn"
+            href="https://open.spotify.com/search/Mi%20Primavera%20Alejandro%20Astola"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="py-3.5 px-4 rounded-2xl bg-[#1DB954] hover:bg-[#1ed760] text-slate-950 font-bold text-sm flex items-center justify-center gap-2 shadow-lg transition-transform active:scale-95"
+          >
+            <!-- Icono Spotify SVG -->
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+            </svg>
+            <span>"Mi Primavera" en Spotify</span>
+          </a>
+
+          <button
+            id="showQrModalBtn"
+            type="button"
+            class="py-3.5 px-4 rounded-2xl bg-slate-800/90 hover:bg-slate-800 text-amber-200 border border-amber-300/30 font-semibold text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer transition-transform active:scale-95"
+          >
+            <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+              <path d="M14 14h3v3h-3z"></path>
+              <path d="M17 17h4v4h-4z"></path>
+              <path d="M14 20h2"></path>
+              <path d="M20 14v2"></path>
+            </svg>
+            <span>Código QR Regalo</span>
+          </button>
+        </div>
+
+        <!-- Botón discreto para lanzar más confeti -->
+        <div class="text-center pt-1">
+          <button
+            id="moreConfettiBtn"
+            type="button"
+            class="text-xs text-amber-300/75 hover:text-amber-200 py-2 px-4 rounded-full cursor-pointer transition-colors"
+          >
+            ✨ Lanzar más confeti
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- MODAL PARA VER / IMPRIMIR EL CÓDIGO QR DE LA PÁGINA       -->
+  <!-- ========================================================= -->
+  <div
+    id="qrModal"
+    class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="qrModalTitle"
+  >
+    <div class="bg-[#131d3b] border border-amber-300/35 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="qrModalTitle" class="font-serif-display text-xl font-bold text-amber-200">
+          QR de esta tarjeta regalo
+        </h3>
+        <button
+          id="closeQrModalBtn"
+          type="button"
+          class="p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+          aria-label="Cerrar"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Cuando subas esta página a internet (por ejemplo en Netlify Drop o GitHub Pages), pega su enlace aquí abajo para generar el QR listo para imprimir:
+      </p>
+
+      <div class="flex gap-2">
+        <input
+          id="customUrlInput"
+          type="url"
+          placeholder="https://tu-enlace-regalo.netlify.app"
+          class="flex-1 rounded-xl bg-slate-950/80 border border-amber-300/30 px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-300"
+        />
+        <button
+          id="generateQrBtn"
+          type="button"
+          class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer hover:bg-amber-300"
+        >
+          Crear
+        </button>
+      </div>
+
+      <!-- Contenedor del QR -->
+      <div class="mx-auto w-48 h-48 bg-white rounded-2xl p-3 flex items-center justify-center shadow-inner">
+        <div id="qrcodeContainer"></div>
+      </div>
+
+      <p id="qrStatusText" class="text-[11px] text-amber-200/80">
+        Mostrando QR de la dirección actual
+      </p>
+    </div>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- MODAL DE CONFIGURACIÓN DE MÚSICA ("MI PRIMAVERA")         -->
+  <!-- ========================================================= -->
+  <div
+    id="setupModal"
+    class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="setupModalTitle"
+  >
+    <div class="bg-[#131d3b] border border-amber-300/35 rounded-3xl max-w-sm w-full p-6 text-left shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="setupModalTitle" class="font-serif-display text-xl font-bold text-amber-200">
+          Música al abrir el regalo
+        </h3>
+        <button
+          id="closeSetupModalBtn"
+          type="button"
+          class="p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+          aria-label="Cerrar configuración"
+        >
+          ✕
+        </button>
+      </div>
+
+      <p class="text-xs text-slate-300 leading-relaxed">
+        Personaliza qué suena automáticamente cuando Inma pulse <strong>"Abrir mi regalo"</strong>:
+      </p>
+
+      <!-- Opción 1: Subir archivo MP3 local -->
+      <div class="rounded-2xl bg-slate-950/60 border border-amber-300/20 p-3.5 space-y-2">
+        <label for="mp3FileInput" class="block text-xs font-semibold text-amber-200">
+          1. Cargar archivo MP3 ("Mi Primavera.mp3")
+        </label>
+        <input
+          id="mp3FileInput"
+          type="file"
+          accept="audio/*"
+          class="block w-full text-xs text-slate-300 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-400 file:text-slate-950 hover:file:bg-amber-300 cursor-pointer"
+        />
+        <p id="mp3FileStatus" class="text-[11px] text-slate-400">
+          Ningún archivo cargado aún.
+        </p>
+      </div>
+
+      <!-- Opción 2: Interruptor melodía instrumental Web Audio API -->
+      <div class="rounded-2xl bg-slate-950/60 border border-amber-300/20 p-3.5 flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs font-semibold text-amber-200">2. Melodía guitarra cálida (respaldo)</p>
+          <p class="text-[11px] text-slate-400">Suena si no hay MP3 cargado</p>
+        </div>
+        <input
+          id="synthToggleCheckbox"
+          type="checkbox"
+          checked
+          class="w-5 h-5 accent-amber-400 rounded cursor-pointer"
+        />
+      </div>
+
+      <!-- Opción 3: Enlace directo de Spotify -->
+      <div class="rounded-2xl bg-slate-950/60 border border-amber-300/20 p-3.5 space-y-2">
+        <label for="spotifyUrlInput" class="block text-xs font-semibold text-amber-200">
+          3. Enlace directo de Spotify (opcional)
+        </label>
+        <input
+          id="spotifyUrlInput"
+          type="url"
+          value="https://open.spotify.com/search/Mi%20Primavera%20Alejandro%20Astola"
+          placeholder="https://open.spotify.com/track/..."
+          class="w-full rounded-xl bg-slate-900 border border-amber-300/25 px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-300"
+        />
+      </div>
+
+      <button
+        id="saveSetupBtn"
+        type="button"
+        class="w-full py-3 rounded-2xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm cursor-pointer transition-transform active:scale-95"
+      >
+        Listo y guardar ajustes
+      </button>
+    </div>
+  </div>
+
+  <!-- Elemento de audio HTML5 para reproducir el MP3 cargado -->
+  <audio id="primaveraAudio" src="llegastes%20tu.mp3" preload="auto" loop></audio>
+
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const envelopeScreen = document.getElementById('envelopeScreen');
+      const giftContent = document.getElementById('giftContent');
+      const openGiftBtn = document.getElementById('openGiftBtn');
+      const moreConfettiBtn = document.getElementById('moreConfettiBtn');
+
+      // =========================================================
+      // SISTEMA DE AUDIO: MP3 LOCAL + MELODÍA WEB AUDIO API
+      // =========================================================
+      const primaveraAudio = document.getElementById('primaveraAudio');
+      const toggleAudioBtn = document.getElementById('toggleAudioBtn');
+      const iconPlay = document.getElementById('iconPlay');
+      const iconPause = document.getElementById('iconPause');
+      const eqVisualizer = document.getElementById('eqVisualizer');
+      const audioModeLabel = document.getElementById('audioModeLabel');
+      const volumeSlider = document.getElementById('volumeSlider');
+
+      // Elementos del modal de configuración
+      const openSetupBtn = document.getElementById('openSetupBtn');
+      const setupModal = document.getElementById('setupModal');
+      const closeSetupModalBtn = document.getElementById('closeSetupModalBtn');
+      const saveSetupBtn = document.getElementById('saveSetupBtn');
+      const mp3FileInput = document.getElementById('mp3FileInput');
+      const mp3FileStatus = document.getElementById('mp3FileStatus');
+      const synthToggleCheckbox = document.getElementById('synthToggleCheckbox');
+      const spotifyUrlInput = document.getElementById('spotifyUrlInput');
+      const spotifyDirectBtn = document.getElementById('spotifyDirectBtn');
+      const spotifyBottomBtn = document.getElementById('spotifyBottomBtn');
+
+      let hasCustomMp3 = true;
+      let customMp3Name = 'Llegaste tú';
+      let isPlaying = false;
+      let synthEnabled = true;
+      let audioCtx = null;
+      let masterGain = null;
+      let synthTimer = null;
+
+      primaveraAudio.volume = parseFloat(volumeSlider.value);
+
+      function updatePlaybackUI(playing) {
+        isPlaying = playing;
+        if (playing) {
+          iconPlay.classList.add('hidden');
+          iconPause.classList.remove('hidden');
+          eqVisualizer.classList.remove('eq-paused');
+          audioModeLabel.textContent = hasCustomMp3
+            ? `Sonando: ${customMp3Name}`
+            : 'Sonando: Acompañamiento cálido de guitarra';
+        } else {
+          iconPlay.classList.remove('hidden');
+          iconPause.classList.add('hidden');
+          eqVisualizer.classList.add('eq-paused');
+          audioModeLabel.textContent = hasCustomMp3
+            ? `En pausa: ${customMp3Name}`
+            : 'En pausa · Pulsa play o abre en Spotify';
+        }
+      }
+
+      // Sintetizador acústico cálido (arpegio inspirado en aire primaveral andaluz)
+      function startWarmGuitarSynth() {
+        if (!synthEnabled) return;
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContextClass) return;
+
+        if (!audioCtx) {
+          audioCtx = new AudioContextClass();
+          masterGain = audioCtx.createGain();
+          masterGain.gain.value = parseFloat(volumeSlider.value) * 0.28;
+          masterGain.connect(audioCtx.destination);
+        }
+
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+
+        // Progresión cálida en Re mayor / Si menor (acordes arpegiados suaves)
+        const chords = [
+          [293.66, 369.99, 440.00, 587.33], // D
+          [246.94, 369.99, 440.00, 493.88], // Bm7
+          [196.00, 293.66, 392.00, 493.88], // G
+          [220.00, 329.63, 440.00, 554.37]  // A
+        ];
+        let chordIdx = 0;
+        let noteIdx = 0;
+
+        function pluckNote(freq) {
+          if (!audioCtx || !masterGain) return;
+          const now = audioCtx.currentTime;
+          const osc = audioCtx.createOscillator();
+          const subOsc = audioCtx.createOscillator();
+          const noteGain = audioCtx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now);
+
+          subOsc.type = 'sine';
+          subOsc.frequency.setValueAtTime(freq * 2, now);
+
+          const subGain = audioCtx.createGain();
+          subGain.gain.value = 0.14;
+
+          noteGain.gain.setValueAtTime(0.0001, now);
+          noteGain.gain.exponentialRampToValueAtTime(0.45, now + 0.03);
+          noteGain.gain.exponentialRampToValueAtTime(0.0008, now + 1.45);
+
+          osc.connect(noteGain);
+          subOsc.connect(subGain);
+          subGain.connect(noteGain);
+          noteGain.connect(masterGain);
+
+          osc.start(now);
+          subOsc.start(now);
+          osc.stop(now + 1.5);
+          subOsc.stop(now + 1.5);
+        }
+
+        stopWarmGuitarSynth();
+        pluckNote(chords[0][0]);
+        noteIdx = 1;
+
+        synthTimer = setInterval(() => {
+          const currentChord = chords[chordIdx];
+          pluckNote(currentChord[noteIdx]);
+          noteIdx++;
+          if (noteIdx >= currentChord.length) {
+            noteIdx = 0;
+            chordIdx = (chordIdx + 1) % chords.length;
+          }
+        }, 430);
+      }
+
+      function stopWarmGuitarSynth() {
+        if (synthTimer) {
+          clearInterval(synthTimer);
+          synthTimer = null;
+        }
+      }
+
+      function startGiftMusic() {
+        if (hasCustomMp3) {
+          stopWarmGuitarSynth();
+          primaveraAudio.play()
+            .then(() => updatePlaybackUI(true))
+            .catch(() => updatePlaybackUI(false));
+        } else if (synthEnabled) {
+          startWarmGuitarSynth();
+          updatePlaybackUI(true);
+        } else {
+          updatePlaybackUI(false);
+        }
+      }
+
+      function pauseGiftMusic() {
+        primaveraAudio.pause();
+        stopWarmGuitarSynth();
+        updatePlaybackUI(false);
+      }
+
+      toggleAudioBtn.addEventListener('click', () => {
+        if (isPlaying) {
+          pauseGiftMusic();
+        } else {
+          startGiftMusic();
+        }
+      });
+
+      volumeSlider.addEventListener('input', (e) => {
+        const vol = parseFloat(e.target.value);
+        primaveraAudio.volume = vol;
+        if (masterGain && audioCtx) {
+          masterGain.gain.setTargetAtTime(vol * 0.28, audioCtx.currentTime, 0.05);
+        }
+      });
+
+      // Gestión del modal de configuración previa
+      openSetupBtn.addEventListener('click', () => {
+        setupModal.classList.remove('hidden');
+      });
+
+      closeSetupModalBtn.addEventListener('click', () => {
+        setupModal.classList.add('hidden');
+      });
+
+      setupModal.addEventListener('click', (e) => {
+        if (e.target === setupModal) setupModal.classList.add('hidden');
+      });
+
+      mp3FileInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (file) {
+          const objectUrl = URL.createObjectURL(file);
+          primaveraAudio.src = objectUrl;
+          hasCustomMp3 = true;
+          customMp3Name = file.name;
+          mp3FileStatus.textContent = `Listo: "${file.name}" sonará al abrir el regalo.`;
+          mp3FileStatus.classList.remove('text-slate-400');
+          mp3FileStatus.classList.add('text-emerald-300');
+          if (isPlaying) {
+            startGiftMusic();
+          }
+        }
+      });
+
+      synthToggleCheckbox.addEventListener('change', (e) => {
+        synthEnabled = e.target.checked;
+        if (!synthEnabled && !hasCustomMp3 && isPlaying) {
+          pauseGiftMusic();
+        }
+      });
+
+      saveSetupBtn.addEventListener('click', () => {
+        const customSpotify = spotifyUrlInput.value.trim();
+        if (customSpotify) {
+          spotifyDirectBtn.href = customSpotify;
+          spotifyBottomBtn.href = customSpotify;
+        }
+        setupModal.classList.add('hidden');
+      });
+
+      // Función para lanzar confeti con colores dorado, crema y terracota
+      function fireCelebrationConfetti() {
+        if (typeof confetti !== 'function') return;
+        const colors = ['#f4d35e', '#e0a96d', '#ffffff', '#c8553d', '#fde68a'];
+
+        confetti({
+          particleCount: 75,
+          spread: 70,
+          origin: { y: 0.62 },
+          colors
+        });
+
+        setTimeout(() => {
+          confetti({
+            particleCount: 45,
+            angle: 60,
+            spread: 55,
+            origin: { x: 0, y: 0.65 },
+            colors
+          });
+          confetti({
+            particleCount: 45,
+            angle: 120,
+            spread: 55,
+            origin: { x: 1, y: 0.65 },
+            colors
+          });
+        }, 250);
+      }
+
+      // Abrir sobre, iniciar música y revelar el regalo
+      const giftCodeInput = document.getElementById('giftCodeInput');
+      const giftCodeError = document.getElementById('giftCodeError');
+      giftCodeInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') openGiftBtn.click();
+      });
+      giftCodeInput.addEventListener('input', () => giftCodeError.classList.add('hidden'));
+
+      openGiftBtn.addEventListener('click', () => {
+        if (giftCodeInput.value.trim() !== '30102026') {
+          giftCodeError.classList.remove('hidden');
+          giftCodeInput.value = '';
+          giftCodeInput.focus();
+          return;
+        }
+        startGiftMusic();
+        fireCelebrationConfetti();
+        envelopeScreen.classList.add('opacity-0', 'scale-95');
+
+        setTimeout(() => {
+          envelopeScreen.classList.add('hidden');
+          giftContent.classList.remove('hidden');
+
+          // Forzar reflow para activar transición CSS suave
+          void giftContent.offsetWidth;
+          giftContent.classList.add('is-visible');
+        }, 320);
+      });
+
+      moreConfettiBtn.addEventListener('click', fireCelebrationConfetti);
+
+      // =========================================================
+      // CUENTA ATRÁS HASTA EL 25 DE JUNIO DE 2027 A LAS 22:30H
+      // =========================================================
+      const concertDate = new Date('2027-06-25T22:30:00+02:00').getTime();
+
+      const elDays = document.getElementById('cd-days');
+      const elHours = document.getElementById('cd-hours');
+      const elMinutes = document.getElementById('cd-minutes');
+      const elSeconds = document.getElementById('cd-seconds');
+
+      function updateCountdown() {
+        const now = Date.now();
+        const diff = concertDate - now;
+
+        if (diff <= 0) {
+          elDays.textContent = '00';
+          elHours.textContent = '00';
+          elMinutes.textContent = '00';
+          elSeconds.textContent = '00';
+          return;
+        }
+
+        const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+        const minutes = Math.floor((diff / 1000 / 60) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        elDays.textContent = String(days).padStart(2, '0');
+        elHours.textContent = String(hours).padStart(2, '0');
+        elMinutes.textContent = String(minutes).padStart(2, '0');
+        elSeconds.textContent = String(seconds).padStart(2, '0');
+      }
+
+      updateCountdown();
+      setInterval(updateCountdown, 1000);
+
+      // =========================================================
+      // EDICIÓN RÁPIDA DE LA DEDICATORIA PERSONAL
+      // =========================================================
+      const editNoteBtn = document.getElementById('editNoteBtn');
+      const dedicationText = document.getElementById('dedicationText');
+      const dedicationInput = document.getElementById('dedicationInput');
+      let isEditingNote = false;
+
+      // Cargar dedicatoria guardada en el navegador si existe
+      const savedNote = localStorage.getItem('inma_gift_note');
+      if (savedNote) {
+        dedicationText.textContent = `"${savedNote}"`;
+      }
+
+      editNoteBtn.addEventListener('click', () => {
+        if (!isEditingNote) {
+          isEditingNote = true;
+          const cleanText = dedicationText.textContent.replace(/^"|"$/g, '').trim();
+          dedicationInput.value = cleanText;
+          dedicationText.classList.add('hidden');
+          dedicationInput.classList.remove('hidden');
+          dedicationInput.focus();
+          editNoteBtn.textContent = 'Guardar';
+        } else {
+          isEditingNote = false;
+          const newText = dedicationInput.value.trim();
+          if (newText) {
+            dedicationText.textContent = `"${newText}"`;
+            localStorage.setItem('inma_gift_note', newText);
+          }
+          dedicationInput.classList.add('hidden');
+          dedicationText.classList.remove('hidden');
+          editNoteBtn.textContent = 'Editar nota';
+        }
+      });
+
+      // =========================================================
+      // GENERADOR DE CÓDIGO QR EN MODAL
+      // =========================================================
+      const qrModal = document.getElementById('qrModal');
+      const showQrModalBtn = document.getElementById('showQrModalBtn');
+      const closeQrModalBtn = document.getElementById('closeQrModalBtn');
+      const customUrlInput = document.getElementById('customUrlInput');
+      const generateQrBtn = document.getElementById('generateQrBtn');
+      const qrcodeContainer = document.getElementById('qrcodeContainer');
+      const qrStatusText = document.getElementById('qrStatusText');
+
+      function renderQR(urlText) {
+        qrcodeContainer.innerHTML = '';
+        if (typeof QRCode === 'function') {
+          new QRCode(qrcodeContainer, {
+            text: urlText || 'https://open.spotify.com/search/Alejandro%20Astola',
+            width: 164,
+            height: 164,
+            colorDark: '#0b132b',
+            colorLight: '#ffffff',
+            correctLevel: QRCode.CorrectLevel.M
+          });
+        }
+      }
+
+      showQrModalBtn.addEventListener('click', () => {
+        qrModal.classList.remove('hidden');
+        const currentUrl = window.location.href.startsWith('http')
+          ? window.location.href
+          : 'https://open.spotify.com/search/Mi%20Primavera%20Alejandro%20Astola';
+        renderQR(currentUrl);
+      });
+
+      closeQrModalBtn.addEventListener('click', () => {
+        qrModal.classList.add('hidden');
+      });
+
+      qrModal.addEventListener('click', (e) => {
+        if (e.target === qrModal) {
+          qrModal.classList.add('hidden');
+        }
+      });
+
+      generateQrBtn.addEventListener('click', () => {
+        const val = customUrlInput.value.trim();
+        if (val) {
+          renderQR(val);
+          qrStatusText.textContent = 'QR actualizado con tu enlace';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
