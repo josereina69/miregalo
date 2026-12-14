@@ -12,8 +12,6 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <!-- Canvas Confetti para el efecto festivo al abrir -->
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
-  <!-- Librería ligera QRCode.js para mostrar el QR de la propia web si se desea -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
   <style>
     :root {
@@ -473,7 +471,7 @@
             class="hidden w-full mt-2 rounded-xl bg-slate-950/80 border border-amber-300/40 p-3 text-sm text-amber-50 focus:outline-none focus:border-amber-300"
           ></textarea>
         </div>
-        <!-- Botones de acción: Spotify Mi Primavera + Ver/Descargar QR -->
+        <!-- Botones de acción: Spotify Mi Primavera -->
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <a
             id="spotifyBottomBtn"
@@ -488,23 +486,6 @@
             </svg>
             <span>"Mi Primavera" en Spotify</span>
           </a>
-
-          <button
-            id="showQrModalBtn"
-            type="button"
-            class="py-3.5 px-4 rounded-2xl bg-slate-800/90 hover:bg-slate-800 text-amber-200 border border-amber-300/30 font-semibold text-sm flex items-center justify-center gap-2 shadow-lg cursor-pointer transition-transform active:scale-95"
-          >
-            <svg class="w-5 h-5 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="3" width="7" height="7" rx="1"></rect>
-              <rect x="14" y="3" width="7" height="7" rx="1"></rect>
-              <rect x="3" y="14" width="7" height="7" rx="1"></rect>
-              <path d="M14 14h3v3h-3z"></path>
-              <path d="M17 17h4v4h-4z"></path>
-              <path d="M14 20h2"></path>
-              <path d="M20 14v2"></path>
-            </svg>
-            <span>Código QR Regalo</span>
-          </button>
         </div>
 
         <!-- Botón discreto para lanzar más confeti -->
@@ -520,62 +501,6 @@
       </section>
     </div>
   </main>
-
-  <!-- ========================================================= -->
-  <!-- MODAL PARA VER / IMPRIMIR EL CÓDIGO QR DE LA PÁGINA       -->
-  <!-- ========================================================= -->
-  <div
-    id="qrModal"
-    class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-sm flex items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="qrModalTitle"
-  >
-    <div class="bg-[#131d3b] border border-amber-300/35 rounded-3xl max-w-sm w-full p-6 text-center shadow-2xl space-y-4">
-      <div class="flex items-center justify-between">
-        <h3 id="qrModalTitle" class="font-serif-display text-xl font-bold text-amber-200">
-          QR de esta tarjeta regalo
-        </h3>
-        <button
-          id="closeQrModalBtn"
-          type="button"
-          class="p-2 rounded-full text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
-          aria-label="Cerrar"
-        >
-          ✕
-        </button>
-      </div>
-
-      <p class="text-xs text-slate-300 leading-relaxed">
-        Cuando subas esta página a internet (por ejemplo en Netlify Drop o GitHub Pages), pega su enlace aquí abajo para generar el QR listo para imprimir:
-      </p>
-
-      <div class="flex gap-2">
-        <input
-          id="customUrlInput"
-          type="url"
-          placeholder="https://tu-enlace-regalo.netlify.app"
-          class="flex-1 rounded-xl bg-slate-950/80 border border-amber-300/30 px-3 py-2 text-xs text-white placeholder:text-slate-500 focus:outline-none focus:border-amber-300"
-        />
-        <button
-          id="generateQrBtn"
-          type="button"
-          class="px-3.5 py-2 rounded-xl bg-amber-400 text-slate-950 font-bold text-xs cursor-pointer hover:bg-amber-300"
-        >
-          Crear
-        </button>
-      </div>
-
-      <!-- Contenedor del QR -->
-      <div class="mx-auto w-48 h-48 bg-white rounded-2xl p-3 flex items-center justify-center shadow-inner">
-        <div id="qrcodeContainer"></div>
-      </div>
-
-      <p id="qrStatusText" class="text-[11px] text-amber-200/80">
-        Mostrando QR de la dirección actual
-      </p>
-    </div>
-  </div>
 
   <!-- ========================================================= -->
   <!-- MODAL DE CONFIGURACIÓN DE MÚSICA ("MI PRIMAVERA")         -->
@@ -1014,57 +939,6 @@
           dedicationInput.classList.add('hidden');
           dedicationText.classList.remove('hidden');
           editNoteBtn.textContent = 'Editar nota';
-        }
-      });
-
-      // =========================================================
-      // GENERADOR DE CÓDIGO QR EN MODAL
-      // =========================================================
-      const qrModal = document.getElementById('qrModal');
-      const showQrModalBtn = document.getElementById('showQrModalBtn');
-      const closeQrModalBtn = document.getElementById('closeQrModalBtn');
-      const customUrlInput = document.getElementById('customUrlInput');
-      const generateQrBtn = document.getElementById('generateQrBtn');
-      const qrcodeContainer = document.getElementById('qrcodeContainer');
-      const qrStatusText = document.getElementById('qrStatusText');
-
-      function renderQR(urlText) {
-        qrcodeContainer.innerHTML = '';
-        if (typeof QRCode === 'function') {
-          new QRCode(qrcodeContainer, {
-            text: urlText || 'https://open.spotify.com/search/Alejandro%20Astola',
-            width: 164,
-            height: 164,
-            colorDark: '#0b132b',
-            colorLight: '#ffffff',
-            correctLevel: QRCode.CorrectLevel.M
-          });
-        }
-      }
-
-      showQrModalBtn.addEventListener('click', () => {
-        qrModal.classList.remove('hidden');
-        const currentUrl = window.location.href.startsWith('http')
-          ? window.location.href
-          : 'https://open.spotify.com/search/Mi%20Primavera%20Alejandro%20Astola';
-        renderQR(currentUrl);
-      });
-
-      closeQrModalBtn.addEventListener('click', () => {
-        qrModal.classList.add('hidden');
-      });
-
-      qrModal.addEventListener('click', (e) => {
-        if (e.target === qrModal) {
-          qrModal.classList.add('hidden');
-        }
-      });
-
-      generateQrBtn.addEventListener('click', () => {
-        const val = customUrlInput.value.trim();
-        if (val) {
-          renderQR(val);
-          qrStatusText.textContent = 'QR actualizado con tu enlace';
         }
       });
     });
