@@ -216,6 +216,10 @@
                 class="w-full text-center tracking-[0.35em] text-lg py-3 rounded-2xl bg-slate-950/60 border border-amber-300/40 text-amber-100 placeholder:tracking-normal placeholder:text-sm placeholder:text-slate-500 focus:outline-none focus:border-amber-300"
               />
               <p id="giftCodeError" class="hidden mt-2 text-xs text-rose-300">Piensa un poco y acertarás 😉</p>
+              <div id="giftCodeFunny" class="hidden mt-3 text-center">
+                <img src="fuck.png" alt="Mano haciendo la peseta" class="mx-auto w-32 rounded-xl" />
+                <p class="mt-1 text-sm text-amber-200 font-semibold">¿En serio no la sabes? 🙄</p>
+              </div>
             </div>
 
             <button
@@ -845,11 +849,22 @@
       giftCodeInput.addEventListener('keydown', (e) => {
         if (e.key === 'Enter') openGiftBtn.click();
       });
-      giftCodeInput.addEventListener('input', () => giftCodeError.classList.add('hidden'));
+      const giftCodeFunny = document.getElementById('giftCodeFunny');
+      let giftCodeFails = 0;
+      giftCodeInput.addEventListener('input', () => {
+        giftCodeError.classList.add('hidden');
+        giftCodeFunny.classList.add('hidden');
+      });
 
       openGiftBtn.addEventListener('click', () => {
         if (giftCodeInput.value.trim() !== '30102026') {
-          giftCodeError.classList.remove('hidden');
+          giftCodeFails++;
+          if (giftCodeFails >= 3) {
+            giftCodeError.classList.add('hidden');
+            giftCodeFunny.classList.remove('hidden');
+          } else {
+            giftCodeError.classList.remove('hidden');
+          }
           giftCodeInput.value = '';
           giftCodeInput.focus();
           return;
